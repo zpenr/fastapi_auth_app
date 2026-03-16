@@ -1,15 +1,15 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
-    DB_HOST: str
-    DB_PORT: str
-    DB_USER: str
-    DB_PASS: str
-    DB_NAME: str
+    DATABASE_NAME: str
+    DATABASE_PASSWORD: str
+    DATABASE_HOST: str
+    DATABASE_USER: str
+    DATABASE_PORT: str
 
     @property
     def URL_DATABASE(self):
-        return f"postresql+psycopg://{self.DB_USER}:{self.DB_PASS}@psgr:{self.DB_HOST}/{self.DB_NAME}"
+        return f"postgresql+psycopg://{self.DATABASE_USER}:{self.DATABASE_PASSWORD}@psgr:{self.DATABASE_PORT}/{self.DATABASE_NAME}"
     
     model_config = SettingsConfigDict(env_file='.env')
 
