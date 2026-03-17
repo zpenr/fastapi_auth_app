@@ -9,7 +9,7 @@ class Settings(BaseSettings):
 
     @property
     def URL_DATABASE(self):
-        return f"postgresql+psycopg://{self.DATABASE_USER}:{self.DATABASE_PASSWORD}@psgr:{self.DATABASE_PORT}/{self.DATABASE_NAME}"
+        return f"postgresql+asyncpg://{self.DATABASE_USER}:{self.DATABASE_PASSWORD}@{self.DATABASE_HOST}:{self.DATABASE_PORT}/{self.DATABASE_NAME}"
     
     model_config = SettingsConfigDict(env_file='.env')
 
